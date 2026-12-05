@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying MASS manuscript and the original attack methods."
+type: software
+title: "MASS: ImageNet transferability experiments"
+authors:
+  - name: "Anonymous submission"
