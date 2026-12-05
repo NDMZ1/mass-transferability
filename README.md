@@ -6,6 +6,8 @@ Code accompanying the MASS manuscript for anonymous review.
 
 MASS combines donor-image admixture, randomized DCT reconstruction, intensity-scaled gradient evaluation, momentum, and projected pixel-space updates. The reconstructed views are detached before intensity scaling. This repository contains the attack, sampling, component-ablation, and saved-image evaluation scripts used to specify the experimental protocol.
 
+See the [figure and table index](docs/EXPERIMENTS.md#manuscript-figure-and-tables) for the files and evaluation settings associated with the eight-page manuscript.
+
 ## Repository contents
 
 ```text
@@ -50,7 +52,7 @@ The default device is `cuda:0`. A compatible CUDA installation and GPU are neede
 ## 1. Prepare images and checkpoints
 
 - Obtain ImageNet-1K validation images under the dataset's access terms.
-- Use one fixed set of **1,000 clean images correctly classified by all nine natural models and four AT victims**. The paper uses uniform random sampling across classes subject to this correctness requirement, without an exact per-class quota. The same set is used for all four result tables, methods, sources, and budgets.
+- Use one fixed set of **1,000 clean images correctly classified by all nine natural models and four AT victims**. The paper uses uniform random sampling across classes subject to this correctness requirement, without an exact per-class quota. Tables 1–7 use the same set across methods, sources, and budgets.
 - Prepare RGB images at **224 x 224**. The supplied generation and evaluation readers enforce that size and perform no dataset resizing or cropping.
 - Supply the local checkpoint state dictionaries listed in [MODEL_WEIGHTS.md](docs/MODEL_WEIGHTS.md). Use naturally trained ResNet50 or DenseNet121 as the attack source. AT models are evaluation targets only.
 - Supply a class-index JSON when `CLASS_INDEX_PATH` is required. It must have keys `"0"` through `"999"`; values can be nonempty class-name strings or `[class_id, class_name]` pairs. This JSON maps class indices to names; it does **not** provide image-level ground-truth labels.

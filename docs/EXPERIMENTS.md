@@ -1,5 +1,20 @@
 # Experimental settings
 
+## Manuscript figure and tables
+
+The numbering follows the eight-page manuscript. Section 4.1 describes the [shared protocol](#shared-protocol).
+
+| Item | Manuscript section | Repository material |
+|---|---|---|
+| Figure 1 | 3.1 Threat Model and Coordinates | [MASS generation stages](../method.PNG) |
+| Table 1 | 4.2 Transfer to Naturally Trained Models | Natural-target mean ASR from the [baseline and MASS scripts](../attacks/) and [evaluator](../evaluation/test_transfer.py). |
+| Table 2 | 4.2 Transfer to Naturally Trained Models | Natural-target ASR from the same comparison, reported per target against its strongest baseline. |
+| Table 3 | 4.3 Spectral Sampling and Component Analysis | Mean ASR for the MASS sampling variants ([N=1](../attacks/MASS_N1.py), [N=5](../attacks/MASS_N5.py), [N=20](../attacks/MASS_N20.py)) and [component removals](../ablations/). |
+| Table 4 | 4.3 Spectral Sampling and Component Analysis | Target-level [ablations](../ablations/) with ResNet50 as the source at 8/255. |
+| Table 5 | 4.3 Spectral Sampling and Component Analysis | Target-level [ablations](../ablations/) with DenseNet121 as the source at 8/255. |
+| Table 6 | 4.4 Transfer to Adversarially Trained Models | MASS and strongest-baseline ASR by checkpoint from the [evaluator](../evaluation/test_transfer.py) with the [AT target configuration](MODEL_WEIGHTS.md#at-targets). |
+| Table 7 | 4.4 Transfer to Adversarially Trained Models | Mean ASR across the same four checkpoints for each method. |
+
 ## Shared protocol
 
 Use naturally trained ResNet50 and DenseNet121 as sources, and one common-correct 1,000-image set across all tables and settings. Budgets are `4/255`, `8/255`, and `16/255`, with one run per configuration and no fixed random seed. The batch size is 16. Generation labels are fixed clean source predictions. Images and perturbation constraints use unnormalized RGB pixel coordinates in `[0,1]`. Model inference uses ImageNet channel normalization. Saved outputs are 8-bit RGB PNGs; rounding is constrained to the legal integer interval around the decoded clean image, preserving the pixel budget.
